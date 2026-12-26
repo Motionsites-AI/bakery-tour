@@ -210,7 +210,7 @@ const wurl=canFilm&&URL.createObjectURL(new Blob([WORK],{type:'text/javascript'}
 let running=0;const order=[1,2,3,4,5,0];
 function next(){if(!canFilm||running>=2)return;const i=order.find(i=>segs[i].st===0);if(i===undefined)return;const s=segs[i];s.st=1;running++;
   const w=new Worker(wurl);w.onmessage=e=>{const m=e.data;if(m.n)s.n=m.n;if(m.blob){s.fr[m.i]=m.blob;s.got++;dirty=true}if(m.done||m.err){if(m.err)console.warn('clip',i,m.err);s.st=m.done?2:3;w.terminate();running--;next()}};
-  w.postMessage({url:s.u,W:FW,H:FH});next()}
+  w.postMessage({url:new URL(s.u,location.href).href,W:FW,H:FH});next()}
 const prio=i=>{const k=order.indexOf(i);if(k>0){order.splice(k,1);order.unshift(i)}};
 /* decoded bitmaps: small window around the playhead; textures: ring of 6 */
 const bmp=new Map(),ring=Array.from({length:6},()=>({k:'',t:newTex(),u:0}));let tick=0;
